@@ -81,10 +81,23 @@ export function ServicesSection() {
           </div>
           <p>From digital experiences to complex software systems, we engineer solutions that move businesses forward.</p>
         </header>
+        <div className={styles.showcase}>
         <div className={`${styles.stage} ${ready ? styles.ready : ""}`} ref={stage}>
           <Overview />
           {near && !failed && <EcosystemCanvas playback={playback} onFocus={onFocus} onReady={onReady} onFailure={onFailure} onSelect={select} />}
           <div className={styles.sceneCaption} aria-hidden="true"><span /> THE DIGITAL ECOSYSTEM</div>
+        </div>
+        <div className={styles.servicePanel}>
+        <div className={styles.index} aria-label="Explore the six services">
+          {services.map((service,index) => <button key={service.title} type="button"
+            className={active === index ? styles.active : ""} aria-pressed={active === index}
+            onPointerEnter={(event) => { if (event.pointerType === "mouse") hover(index); }}
+            onPointerLeave={() => hover(null)}
+            onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) hover(index); }}
+            onBlur={() => hover(null)}
+            onClick={() => select(index)}>
+            <span>{serviceNumber(index)}</span>{service.title}
+          </button>)}
         </div>
         <div className={styles.details}>
           <div className={styles.current} key={active ?? "overview"}>
@@ -99,16 +112,7 @@ export function ServicesSection() {
             </button>}
           </div>
         </div>
-        <div className={styles.index} aria-label="Explore the six services">
-          {services.map((service,index) => <button key={service.title} type="button"
-            className={active === index ? styles.active : ""} aria-pressed={active === index}
-            onPointerEnter={(event) => { if (event.pointerType === "mouse") hover(index); }}
-            onPointerLeave={() => hover(null)}
-            onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) hover(index); }}
-            onBlur={() => hover(null)}
-            onClick={() => select(index)}>
-            <span>{serviceNumber(index)}</span>{service.title}
-          </button>)}
+        </div>
         </div>
       </div>
     </section>

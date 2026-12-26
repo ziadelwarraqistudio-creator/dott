@@ -27,7 +27,7 @@ export default function EcosystemCanvas({ playback, onFocus, onReady, onFailure,
     try {
       renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
     } catch { onFailure(); return; }
-    let compact = el.clientWidth < 650;
+    let compact = el.clientWidth / Math.max(1, el.clientHeight) < 1.05;
     let dpr = Math.min(devicePixelRatio || 1, compact ? 1.25 : 1.6);
     renderer.setPixelRatio(dpr);
     renderer.setClearColor(0x050505,0);
@@ -159,7 +159,7 @@ export default function EcosystemCanvas({ playback, onFocus, onReady, onFailure,
     function resize() {
       const w = el!.clientWidth, h = el!.clientHeight;
       if (!w || !h) return;
-      compact = w < 650;
+      compact = w / h < 1.05;
       camera.aspect = w/h; camera.updateProjectionMatrix();
       renderer.setSize(w,h);
       if (!previous) { camera.position.set(0,0,11.5); cameraTarget.set(0,0,0); }

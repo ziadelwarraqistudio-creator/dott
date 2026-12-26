@@ -2,12 +2,12 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Icon } from "../graphics";
+import { TerminalAnimation } from "./terminal-animation";
 import { normalizePhone, productNames, products, validateConfiguration, type Configuration, type ProductId } from "./configuration";
 import { createRequestKey, submitProject } from "./submission";
 import styles from "./terminal.module.css";
 
 const steps = ["Welcome", "Your details", "Services", "Your idea", "Review", "Submission"];
-const commands = ["SYSTEM INITIALIZED", "IDENTITY CONFIGURATION", "PRODUCT CONFIGURATION", "PROJECT SPECIFICATIONS", "CONFIGURATION COMPLETED", "PROJECT EXECUTION"];
 const suggestions = [
   "I have a new business idea.",
   "I want to improve an existing website.",
@@ -16,15 +16,6 @@ const suggestions = [
 ];
 const empty: Configuration = { name: "", phone: "", products: [], description: "" };
 type Errors = ReturnType<typeof validateConfiguration>;
-
-function SystemLine({ text }: { text: string }) {
-  return <div className={styles.systemLine}>
-    <span aria-hidden="true" className={styles.prompt}>&gt;</span>
-    <span className={styles.typed} aria-hidden="true">{text}</span>
-    <span className={styles.srOnly}>{text}</span>
-    <span className={styles.cursor} aria-hidden="true" />
-  </div>;
-}
 
 export function ProjectTerminal({ email, children }: { email: string; children: ReactNode }) {
   const [step, setStep] = useState(0);
@@ -139,19 +130,10 @@ export function ProjectTerminal({ email, children }: { email: string; children: 
           <span style={{ width: `${((step+1)/6)*100}%` }} />
         </div>
         <div className={styles.workspace}>
-          <aside className={styles.rail} aria-label="Configuration steps">
-            <div className={styles.railLabel}>WORKFLOW</div>
-            <ol>
-              {steps.map((label,index) => <li key={label} className={index === step ? styles.railActive : index < step ? styles.railDone : ""} aria-current={index === step ? "step" : undefined}>
-                <span className={styles.stepNumber}>{index < step ? "✓" : String(index+1).padStart(2,"0")}</span>
-                <span>{label}</span>
-              </li>)}
-            </ol>
-          </aside>
+          <TerminalAnimation step={step} status={status} data={data} />
           <div className={styles.panel}>
             <div className={styles.panelContent} key={step}>
-              <div className={styles.mobileStep}>STEP {String(step+1).padStart(2,"0")} / 06 · {steps[step]}</div>
-              <SystemLine text={step === 5 && status === "success" ? "REQUEST COMPLETED" : commands[step]} />
+              <div className={styles.stepIndicator}><span aria-hidden="true">&gt;</span> STEP {String(step+1).padStart(2,"0")} / 06 · {steps[step]}</div>
               {step === 0 && <>
                 <h3 ref={heading} tabIndex={-1}>Welcome to Dott Terminal.</h3>
                 <p className={styles.lead}>Let’s turn your idea into a digital product.</p>
