@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Icon } from "../graphics";
 import { TerminalAnimation } from "./terminal-animation";
 import { normalizePhone, productNames, products, validateConfiguration, type Configuration, type ProductId } from "./configuration";
-import { createRequestKey, submitProject } from "./submission";
+import { createRequestKey } from "./submission";
 import styles from "./terminal.module.css";
 
 const steps = ["Welcome", "Your details", "Services", "Your idea", "Review", "Submission"];
@@ -17,17 +17,15 @@ const suggestions = [
 const empty: Configuration = { name: "", phone: "", products: [], description: "" };
 type Errors = ReturnType<typeof validateConfiguration>;
 
-export function ProjectTerminal({ email, children }: { email: string; children: ReactNode }) {
+export function ProjectTerminal({ children }: { children: ReactNode }) {
   const [step, setStep] = useState(0);
   const [data, setData] = useState<Configuration>(empty);
   const [errors, setErrors] = useState<Errors>({});
   const [returnToReview, setReturnToReview] = useState(false);
-  const [status, setStatus] = useState<"sending" | "success" | "error">("sending");
+  const [status, setStatus] = useState<"sending" | "success">("sending");
   const [line, setLine] = useState(0);
-  const [message, setMessage] = useState("");
   const [reference, setReference] = useState("");
   const submitting = useRef(false);
-  const requestKey = useRef("");
   const heading = useRef<HTMLHeadingElement>(null);
   const previousStep = useRef(0);
 
@@ -43,7 +41,6 @@ export function ProjectTerminal({ email, children }: { email: string; children: 
   }, [step]);
 
   function update<K extends keyof Configuration>(key: K, value: Configuration[K]) {
-    requestKey.current = "";
     setData((current) => ({ ...current, [key]: value }));
     setErrors((current) => ({ ...current, [key]: undefined }));
   }
@@ -79,35 +76,27 @@ export function ProjectTerminal({ email, children }: { email: string; children: 
       return;
     }
     submitting.current = true;
-    setStatus("sending"); setLine(0); setMessage(""); go(5);
-    if (!requestKey.current) requestKey.current = createRequestKey();
+    setStatus("sending"); setLine(0); go(5);
     const timers = [
       window.setTimeout(() => setLine(1), 300),
       window.setTimeout(() => setLine(2), 650),
     ];
     try {
-      const [result] = await Promise.all([
-        submitProject({ ...data, name: data.name.trim(), phone: normalizePhone(data.phone)!, description: data.description.trim() }, requestKey.current),
-        new Promise<void>((resolve) => window.setTimeout(resolve, 950)),
-      ]);
-      if (result.ok) { setReference(result.reference); setStatus("success"); }
-      else { setMessage(result.message); setStatus("error"); }
+      await new Promise<void>((resolve) => window.setTimeout(resolve, 950));
+      setReference(`DEMO-${createRequestKey().slice(0, 8).toUpperCase()}`);
+      setStatus("success");
     } finally {
       timers.forEach(window.clearTimeout);
       submitting.current = false;
     }
   }
   function reset() {
-    setData(empty); requestKey.current = ""; setReference(""); setMessage("");
+    setData(empty); setReference("");
     setReturnToReview(false); setStatus("sending"); go(0);
-  }
-  function emailDraft() {
-    const body = `Name: ${data.name}\nPhone: ${data.phone}\nServices: ${productNames(data.products).join(", ")}\n\n${data.description || "No description provided."}`;
-    return `mailto:${email}?subject=${encodeURIComponent("Dott project inquiry")}&body=${encodeURIComponent(body)}`;
   }
   const fieldError = (key: keyof Configuration) => errors[key] &&
     <span id={`error-${key}`} className={styles.error} role="alert">{errors[key]}</span>;
-  const statusText = step === 5 && status === "sending" ? "CONNECTING" : step === 5 && status === "error" ? "REQUEST UNCONFIRMED" : "SYSTEM ONLINE";
+  const statusText = step === 5 && status === "sending" ? "PROCESSING" : "SYSTEM ONLINE";
 
   return <section id="contact" className={styles.section} aria-labelledby="contact-heading">
     <div className={`shell ${styles.inner}`}>
@@ -193,22 +182,17 @@ export function ProjectTerminal({ email, children }: { email: string; children: 
                 <div className={styles.navigation}><button type="button" className={styles.secondary} onClick={() => edit(1)}>Edit Configuration</button><button type="button" className={styles.primary} onClick={execute}>Execute Project Request <Icon name="arrow-right" /></button></div>
               </>}
               {step === 5 && <>
-                <h3 ref={heading} tabIndex={-1}>{status === "success" ? "Request completed." : status === "error" ? "Request not confirmed." : "Submitting your request."}</h3>
+                <h3 ref={heading} tabIndex={-1}>{status === "success" ? "Configuration completed." : "Preparing your request."}</h3>
                 <div className={styles.execution} role="status" aria-live="polite">
                   <div>&gt; Validating project configuration...</div>
                   {(line >= 1 || status !== "sending") && <div>&gt; Preparing request...</div>}
-                  {(line >= 2 || status !== "sending") && <div>&gt; Connecting to submission service...</div>}
-                  {status === "success" && <div className={styles.success}>&gt; Request accepted.</div>}
+                  {(line >= 2 || status !== "sending") && <div>&gt; Finalizing local preview...</div>}
+                  {status === "success" && <div className={styles.success}>&gt; Preview completed successfully.</div>}
                 </div>
                 {status === "success" && <>
-                  <p className={styles.lead}>Your project request has been received. Our team will contact you soon.</p>
+                  <p className={styles.lead}>Your project configuration is complete. This frontend preview does not send requests.</p>
                   <p className={styles.reference}>REFERENCE / {reference}</p>
                   <button type="button" className={styles.primary} onClick={reset}>Start another project <Icon name="arrow-right" /></button>
-                </>}
-                {status === "error" && <>
-                  <p className={styles.failure} role="alert">{message} Your answers are still here.</p>
-                  <div className={styles.navigation}><button type="button" className={styles.secondary} onClick={() => go(4)}>Back to review</button><button type="button" className={styles.primary} onClick={execute}>Try again <Icon name="arrow-right" /></button></div>
-                  <a className={styles.emailFallback} href={emailDraft()}>Open an email draft instead</a>
                 </>}
               </>}
             </div>
@@ -216,7 +200,7 @@ export function ProjectTerminal({ email, children }: { email: string; children: 
         </div>
         <div className={styles.terminalFooter}><span>GUIDED PROJECT SETUP</span><span>STEP {String(step+1).padStart(2,"0")} / 06</span></div>
       </div>
-      <p className={styles.privacy}>Your details stay in this session until you choose to submit.</p>
+      <p className={styles.privacy}>Preview mode · Your details stay in this session.</p>
     </div>
     {children}
   </section>;

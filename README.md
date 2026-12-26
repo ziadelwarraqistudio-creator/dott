@@ -23,7 +23,7 @@ LINKEDIN_URL=https://www.linkedin.com/company/your-company
 GITHUB_URL=https://github.com/your-organization
 ```
 
-The project terminal submits to `POST /api/project-inquiries`. Configure a receiving webhook before accepting online requests:
+The project terminal currently runs in frontend preview mode. Completing the flow shows a local success state and does not send or store the visitor’s details. The server adapter at `POST /api/project-inquiries` is available for a future live integration. To enable real delivery, reconnect the terminal to the submission service and configure a receiving webhook:
 
 ```dotenv
 PROJECT_INQUIRY_WEBHOOK_URL=https://your-service.example/inquiries

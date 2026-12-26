@@ -6,7 +6,6 @@ import { ProjectTerminal } from "./components/project-terminal/project-terminal"
 import { AboutSection } from "./components/dott-core/about-section";
 import { ServicesSection } from "./components/digital-ecosystem/services-section";
 
-const email = process.env.CONTACT_EMAIL || "hello@dotttechnology.com";
 const linkedin = process.env.LINKEDIN_URL || "https://www.linkedin.com/search/results/companies/?keywords=Dott%20Technology";
 const github = process.env.GITHUB_URL || "https://github.com/search?q=Dott+Technology&type=organizations";
 
@@ -39,7 +38,7 @@ export default function Home() {
 
         <ServicesSection />
 
-        <ProjectTerminal email={email}>
+        <ProjectTerminal>
           <footer className="shell footer">
             <a href="#home" className="brand-link" aria-label="Dott Technology home"><Brand /></a>
             <span>© Dott Technology</span>

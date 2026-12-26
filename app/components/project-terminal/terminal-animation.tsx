@@ -85,7 +85,7 @@ export function TerminalAnimation({ step, status, data }: {
   step: number; status: "sending" | "success" | "error"; data: Configuration;
 }) {
   const caption = step === 5
-    ? status === "success" ? "REQUEST ACCEPTED" : status === "error" ? "REQUEST UNCONFIRMED" : "SENDING REQUEST"
+    ? status === "success" ? "PREVIEW COMPLETE" : status === "error" ? "REQUEST UNCONFIRMED" : "PROCESSING PREVIEW"
     : captions[step];
   return <div className={styles.visual} aria-hidden="true">
     <div className={styles.visualGrid} />
