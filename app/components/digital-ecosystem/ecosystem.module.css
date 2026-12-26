@@ -13,7 +13,7 @@
   margin-bottom: clamp(32px, 4vw, 64px);
 }
 .label, .currentLabel, .sceneCaption {
-  font: 11px var(--font-mono), monospace;
+  font: 11px var(--font-mono), "Dott Arabic", monospace;
   letter-spacing: .12em;
   color: #a4a4a8;
 }
@@ -35,7 +35,7 @@
   isolation: isolate;
   min-height: clamp(390px, 37vw, 580px);
   overflow: hidden;
-  border-right: 1px solid #303034;
+  border-inline-end: 1px solid #303034;
   background: radial-gradient(ellipse at 50% 48%, #202023 0%, #0c0c0e 38%, #050505 72%);
 }
 .canvas, .fallback { position: absolute; inset: 0; }
@@ -50,7 +50,7 @@
 .ready .canvas { opacity: 1; }
 .ready .fallback { opacity: 0; }
 .sceneCaption {
-  position: absolute; bottom: 18px; left: 20px; pointer-events: none;
+  position: absolute; bottom: 18px; inset-inline-start: 20px; pointer-events: none;
   font-size: 9px; color: #85858a;
 }
 .sceneCaption span { width: 20px; }
@@ -77,17 +77,17 @@
 .playback svg { width: 16px; height: 16px; }
 .index { display: grid; grid-template-columns: 1fr; gap: 0; }
 .index button {
-  position: relative; text-align: left; display: flex; align-items: center; gap: 12px;
-  padding: 11px 0 11px 12px; background: none; border: 0; color: #9a9a9e;
+  position: relative; text-align: start; display: flex; align-items: center; gap: 12px;
+  padding: 11px 0; padding-inline-start: 12px; background: none; border: 0; color: #9a9a9e;
   font-size: clamp(14px, 1.15vw, 18px); line-height: 1.3; transition: color .2s;
 }
 .index button::before {
-  content: ""; position: absolute; top: 0; left: 0; width: 1px;
+  content: ""; position: absolute; top: 0; inset-inline-start: 0; width: 1px;
   height: 100%; background: #e7e7e7; transform: scaleY(0); transform-origin: center; transition: transform .25s;
 }
 .index button:hover, .index button.active { color: #fff; }
 .index button.active::before { transform: scaleY(1); }
-.index button span { font: 10px var(--font-mono), monospace; color: #88888e; }
+.index button span { font: 10px var(--font-mono), "Dott Arabic", monospace; color: #88888e; }
 @media (max-width: 900px) {
   .intro { grid-template-columns: 1.3fr .8fr; gap: 25px; }
   .intro h2 { font-size: clamp(38px, 5.5vw, 55px); }
@@ -101,10 +101,10 @@
   .intro h2 { font-size: clamp(27px, 8.25vw, 52px); }
   .intro p { font-size: 16px; margin-top: 15px; }
   .showcase { display: block; }
-  .stage { min-height: 0; height: clamp(285px, 85vw, 410px); border-right: 0; border-bottom: 1px solid #303034; }
+  .stage { min-height: 0; height: clamp(285px, 85vw, 410px); border-inline-end: 0; border-bottom: 1px solid #303034; }
   .servicePanel { padding: 16px 0; }
   .fallback img { width: 18%; }
-  .sceneCaption { left: 10px; bottom: 10px; font-size: 8px; }
+  .sceneCaption { inset-inline-start: 10px; bottom: 10px; font-size: 8px; }
   .details { gap: 12px; padding-top: 16px; }
   .current p { font-size: 15px; }
   .actions { width: 100%; justify-content: space-between; }

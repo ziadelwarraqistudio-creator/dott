@@ -1,10 +1,11 @@
 import { products, type Configuration } from "./configuration";
 import styles from "./terminal.module.css";
+import { useI18n } from "../../i18n/language-provider";
 
 const captions = [
-  "SYSTEM INITIALIZED", "IDENTITY CONFIGURATION", "SERVICE SELECTION",
-  "PROJECT SPECIFICATIONS", "REQUEST REVIEW", "PROJECT EXECUTION",
-];
+  "diagram.initialized", "diagram.identity", "diagram.services",
+  "diagram.specifications", "diagram.review", "diagram.execution",
+] as const;
 
 function Check({ x, y }: { x: number; y: number }) {
   return <path d={`M ${x-5} ${y} l 4 4 7 -8`} className={styles.check} />;
@@ -84,9 +85,10 @@ function Submission({ status }: { status: "sending" | "success" | "error" }) {
 export function TerminalAnimation({ step, status, data }: {
   step: number; status: "sending" | "success" | "error"; data: Configuration;
 }) {
+  const { t } = useI18n();
   const caption = step === 5
-    ? status === "success" ? "PREVIEW COMPLETE" : status === "error" ? "REQUEST UNCONFIRMED" : "PROCESSING PREVIEW"
-    : captions[step];
+    ? status === "success" ? t("diagram.complete") : status === "error" ? t("diagram.unconfirmed") : t("diagram.processing")
+    : t(captions[step]);
   return <div className={styles.visual} aria-hidden="true">
     <div className={styles.visualGrid} />
     <svg className={styles.diagram} viewBox="0 0 360 300" fill="none">

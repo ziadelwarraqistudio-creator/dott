@@ -9,7 +9,7 @@
   gap: 24px; margin-bottom: clamp(28px, 4vw, 60px);
 }
 .sectionLabel, .stepIndicator, .visualCaption, .online, .brand span:not(.mark), .terminalFooter, .reference, .summary dt {
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-mono), "Dott Arabic", monospace;
   font-size: 11px; letter-spacing: .1em;
 }
 .sectionLabel { display: flex; align-items: center; gap: 11px; color: #a7a7aa; margin-bottom: 20px; }
@@ -31,9 +31,9 @@
 .mark {
   display: grid; place-items: center; width: 39px; height: 39px;
   background: #222225; border: 1px solid #3b3b3e; color: var(--accent);
-  font: 600 17px var(--font-mono), monospace; letter-spacing: -.09em;
+  font: 600 17px var(--font-mono), "Dott Arabic", monospace; letter-spacing: -.09em;
 }
-.brand strong { display: block; font: 600 14px var(--font-mono), monospace; letter-spacing: .06em; }
+.brand strong { display: block; font: 600 14px var(--font-mono), "Dott Arabic", monospace; letter-spacing: .06em; }
 .brand span:not(.mark) { display: block; color: #99999f; font-size: 9px; margin-top: 4px; }
 .online { display: flex; align-items: center; gap: 8px; font-size: 10px; color: var(--accent); white-space: nowrap; }
 .online span { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 10px #a6d6b055; }
@@ -42,7 +42,7 @@
 .workspace { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
 .visual {
   position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center;
-  min-height: 330px; border-right: 1px solid #303034;
+  min-height: 330px; border-inline-end: 1px solid #303034;
   background: radial-gradient(ellipse at center, #252b27 0%, #111513 35%, #0b0d0c 72%);
 }
 .visualGrid {
@@ -73,11 +73,11 @@
 @keyframes spin-ring { to { transform: rotate(360deg); } }
 @keyframes dot-pulse { 50% { opacity: .35; } }
 @keyframes logo-float { 50% { transform: translateY(-4px); } }
-.visualCaption { position: absolute; bottom: 16px; left: 18px; display: flex; align-items: center; gap: 8px; color: #a3afa6; font-size: 9px; }
+.visualCaption { position: absolute; bottom: 16px; inset-inline-start: 18px; display: flex; align-items: center; gap: 8px; color: #a3afa6; font-size: 9px; }
 .visualCaption span { width: 17px; height: 1px; background: currentColor; }
 .panel { min-width: 0; padding: clamp(20px, 2.6vw, 40px); }
 .stepIndicator { color: var(--accent); font-size: 10px; margin-bottom: 12px; }
-.stepIndicator span { margin-right: 5px; }
+.stepIndicator span { margin-inline-end: 5px; }
 .panelContent { max-width: 760px; container-type: inline-size; animation: panel-in .3s ease both; }
 @keyframes panel-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 .panel h3 { font-size: clamp(27px, 3vw, 46px); font-weight: 550; line-height: 1.12; letter-spacing: -.06em; margin: 0 0 8px; }
@@ -99,7 +99,7 @@
 .fields input, .description textarea {
   width: 100%; min-height: 46px; padding: 12px 14px;
   color: #fff; background: #151517; border: 1px solid #414145; border-radius: 3px;
-  font: 400 16px/1.4 var(--font-sans), sans-serif; outline-offset: 2px;
+  font: 400 16px/1.4 var(--font-sans), "Dott Arabic", sans-serif; outline-offset: 2px;
 }
 .fields input:focus, .description textarea:focus { outline: 1px solid var(--accent); border-color: var(--accent); }
 .fields input[aria-invalid="true"] { border-color: #e19b96; }
@@ -108,7 +108,7 @@
 .error, .failure { color: #f1a7a1; font-size: 13px; line-height: 1.45; }
 .options { display: grid; grid-template-columns: 1fr; gap: 7px; }
 .options button {
-  display: flex; align-items: center; gap: 10px; text-align: left;
+  display: flex; align-items: center; gap: 10px; text-align: start;
   padding: 9px 10px; min-height: 56px; color: #dedee0;
   background: #151517; border: 1px solid #36363b; border-radius: 3px;
   transition: background .2s, border-color .2s;
@@ -134,7 +134,7 @@
 .summary dt { color: #92929a; font-size: 10px; overflow-wrap: anywhere; }
 .summary dd { margin: 0; color: #dddde0; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .summary button, .emailFallback { color: #c2c2c8; background: none; border: 0; padding: 0; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
-.execution { font: 12px/1.9 var(--font-mono), monospace; color: #a8a8af; margin: 16px 0; }
+.execution { font: 12px/1.9 var(--font-mono), "Dott Arabic", monospace; color: #a8a8af; margin: 16px 0; }
 .success { color: var(--accent); }
 .reference { color: #a3a3aa; overflow-wrap: anywhere; margin: 0 0 20px; font-size: 10px; }
 .failure { margin: 14px 0 0; }
@@ -163,9 +163,9 @@
   .brand strong { font-size: 11px; }
   .brand span:not(.mark), .online { font-size: 8px; letter-spacing: .05em; }
   .workspace { display: block; }
-  .visual { min-height: 160px; height: 160px; border-right: 0; border-bottom: 1px solid #303034; }
+  .visual { min-height: 160px; height: 160px; border-inline-end: 0; border-bottom: 1px solid #303034; }
   .diagram { width: 190px; max-height: 145px; }
-  .visualCaption { bottom: 8px; left: 10px; font-size: 8px; }
+  .visualCaption { bottom: 8px; inset-inline-start: 10px; font-size: 8px; }
   .panel { padding: 18px 15px 22px; }
   .lead { font-size: 16px; margin-bottom: 18px; }
   .options button { min-height: 56px; padding: 9px; }

@@ -22,7 +22,8 @@ export function Icon({ name, className = "" }: { name: IconName; className?: str
     commerce: <><path d="M3 5h3l2.5 11h10l2-8H7m3 11h.1m7.5 0h.1"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></>,
     api: <><rect x="2" y="8" width="6" height="8" rx="1"/><rect x="16" y="8" width="6" height="8" rx="1"/><path d="M8 12h8m-5-4 3 4-3 4"/></>,
   };
-  return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
+  const directional = name === "arrow-right" || name === "arrow-up" ? "directional-icon" : "";
+  return <svg className={`${className} ${directional}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
 }
 
 export type Service = { title: string; icon: IconName; description: string };

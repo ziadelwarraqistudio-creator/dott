@@ -6,12 +6,14 @@ import { createEnvironment, disposeScene, makeChrome, makeLogo, makeOrbit, makeP
 import { makeArchitecture, makeGlassLayers, makeNetwork } from "./core-scene";
 import { sampleCinematicTimeline } from "./cinematic-timeline";
 import styles from "./about.module.css";
+import { useI18n } from "../../i18n/language-provider";
 
 export default function AboutCanvas({ onReady, onFailure, progress }: {
   progress: RefObject<number>;
   onReady: () => void; onFailure: () => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
+  const { t, language } = useI18n();
   useEffect(() => {
     const el = host.current;
     if (!el) return;
@@ -45,7 +47,9 @@ export default function AboutCanvas({ onReady, onFailure, progress }: {
     const logo = makeLogo(chrome);
     world.add(logo);
     const glass = makeGlassLayers();
-    const architecture = makeArchitecture();
+    const architecture = makeArchitecture([
+      t("architecture.frontend"), t("architecture.backend"), t("architecture.database"), t("architecture.infrastructure"),
+    ], language === "ar");
     const network = makeNetwork(mobile ? 30 : 56);
     const dust = makeParticles(mobile ? 260 : 650);
     const orbits = [
@@ -190,7 +194,7 @@ export default function AboutCanvas({ onReady, onFailure, progress }: {
       disposeScene(scene); environment?.dispose();
       renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove();
     };
-  }, [onReady, onFailure, progress]);
+  }, [onReady, onFailure, progress, t, language]);
   return <div ref={host} className={styles.canvas} />;
 }
 

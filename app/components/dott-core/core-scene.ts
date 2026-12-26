@@ -27,9 +27,7 @@ export function makeGlassLayers() {
   return { group, layers, glass, edge };
 }
 
-const names = ["Frontend", "Backend", "Database", "Infrastructure"];
-
-function panelDrawing(index: number) {
+function panelDrawing(index: number, name: string, rtl: boolean) {
   const canvas = document.createElement("canvas");
   canvas.width = 512; canvas.height = 290;
   const ctx = canvas.getContext("2d")!;
@@ -60,14 +58,22 @@ function panelDrawing(index: number) {
     pts.forEach(([x,y]) => { ctx.beginPath(); ctx.arc(x,y,13,0,Math.PI*2); ctx.stroke(); });
   }
   line([[26,194],[486,194]]);
-  ctx.font = "500 31px monospace";
-  ctx.fillText(names[index],26,247);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
+  function drawLabel() {
+    ctx!.clearRect(0, 204, 512, 86);
+    ctx!.font = rtl ? "500 31px 'Dott Arabic', Arial" : "500 31px monospace";
+    ctx!.direction = rtl ? "rtl" : "ltr";
+    ctx!.textAlign = rtl ? "right" : "left";
+    ctx!.fillText(name, rtl ? 486 : 26, 247);
+    texture.needsUpdate = true;
+  }
+  drawLabel();
+  if (rtl && document.fonts) void document.fonts.load("500 31px 'Dott Arabic'", name).then(drawLabel).catch(() => {});
   return texture;
 }
 
-export function makeArchitecture() {
+export function makeArchitecture(names: readonly string[], rtl: boolean) {
   const group = new THREE.Group();
   const glass = new THREE.MeshPhysicalMaterial({
     color: 0xc8c8ca, metalness: .15, roughness: .18, transparent: true,
@@ -87,7 +93,7 @@ export function makeArchitecture() {
     panel.add(new THREE.Mesh(new THREE.ShapeGeometry(shape),glass));
     const points = shape.getPoints(12).map((p) => new THREE.Vector3(p.x,p.y,.008));
     panel.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(points),border));
-    const texture = panelDrawing(i); textures.push(texture);
+    const texture = panelDrawing(i, names[i], rtl); textures.push(texture);
     const ink = new THREE.MeshBasicMaterial({ map: texture, transparent: true, opacity: .85, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
     const drawing = new THREE.Mesh(new THREE.PlaneGeometry(w*.92,h*.92),ink);
     drawing.position.z = .012; panel.add(drawing);

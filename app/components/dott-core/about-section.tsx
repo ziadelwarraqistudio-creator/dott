@@ -6,10 +6,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AboutContent } from "./about-content";
 import { useAboutScroll } from "./about-scroll";
 import styles from "./about.module.css";
+import { useI18n } from "../../i18n/language-provider";
 
 const AboutCanvas = dynamic(() => import("./about-canvas"), { ssr: false, loading: () => null });
 
 export function AboutSection() {
+  const { t } = useI18n();
   const { section, stage, progress } = useAboutScroll();
   const visual = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
@@ -30,7 +32,7 @@ export function AboutSection() {
     return () => observer.disconnect();
   }, []);
   return (
-    <section ref={section} id="about" className={styles.section} aria-label="About Dott">
+    <section ref={section} id="about" className={styles.section} aria-label={t("about.aria")}>
       <span id="approach" className={styles.anchor} aria-hidden="true" />
       <div ref={stage} className={styles.stage}>
       <div className={`shell ${styles.layout}`}>
@@ -45,7 +47,7 @@ export function AboutSection() {
             <Image src="/dott-symbol.png" alt="" width={362} height={375} className={styles.fallbackLogo} unoptimized />
           </div>
           {near && !failed && <AboutCanvas progress={progress} onReady={onReady} onFailure={onFailure} />}
-          <div className={styles.caption}><span /> THE DOTT CORE</div>
+          <div className={styles.caption}><span /> {t("about.core")}</div>
         </div>
       </div>
       </div>

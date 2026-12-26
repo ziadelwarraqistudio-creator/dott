@@ -2,13 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { Brand, Icon } from "./graphics";
+import { useI18n } from "../i18n/language-provider";
+import { LanguageSwitcher } from "./language-switcher";
 
-const destinations = ["Home", "About", "Services", "Contact"] as const;
+const destinations = ["home", "about", "services", "contact"] as const;
 
 export function Navigation() {
+  const { t } = useI18n();
   const [active, setActive] = useState("home");
   useEffect(() => {
-    const sections = destinations.map((name) => document.getElementById(name.toLowerCase())).filter((el): el is HTMLElement => !!el);
+    const sections = destinations.map((name) => document.getElementById(name)).filter((el): el is HTMLElement => !!el);
     const update = () => {
       const threshold = window.scrollY + window.innerHeight * 0.35;
       let current = "home";
@@ -24,11 +27,14 @@ export function Navigation() {
   return (
     <header className="site-header">
       <div className="header-inner shell">
-        <a href="#home" className="brand-link" aria-label="Dott Technology home"><Brand /></a>
-        <nav aria-label="Main navigation" className="main-nav">
-          {destinations.map((name) => <a key={name} href={`#${name.toLowerCase()}`} className={active === name.toLowerCase() ? "active" : ""} aria-current={active === name.toLowerCase() ? "location" : undefined}>{name}</a>)}
+        <a href="#home" className="brand-link" aria-label={t("nav.brand")}><Brand /></a>
+        <nav aria-label={t("nav.main")} className="main-nav">
+          {destinations.map((name) => <a key={name} href={`#${name}`} className={active === name ? "active" : ""} aria-current={active === name ? "location" : undefined}>{t(`nav.${name}`)}</a>)}
         </nav>
-        <a href="#contact" className="header-cta">Start a project <Icon name="arrow-up" /></a>
+        <div className="header-actions">
+          <LanguageSwitcher />
+          <a href="#contact" className="header-cta">{t("nav.start")} <Icon name="arrow-up" /></a>
+        </div>
       </div>
     </header>
   );

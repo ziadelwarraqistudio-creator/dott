@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { Component, useCallback, useState, type ReactNode } from "react";
+import { useI18n } from "../../i18n/language-provider";
 
 const UniverseCanvas = dynamic(() => import("./universe-canvas"), { ssr: false, loading: () => null });
 
@@ -14,6 +15,7 @@ class SceneBoundary extends Component<{ children: ReactNode; onFailure: () => vo
 }
 
 export function DottUniverse() {
+  const { t } = useI18n();
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const onReady = useCallback(() => setReady(true), []);
@@ -31,7 +33,7 @@ export function DottUniverse() {
         <Image src="/dott-symbol.png" alt="" width={362} height={375} className="fallback-symbol" unoptimized />
       </div>
       {!failed && <SceneBoundary onFailure={onFailure}><UniverseCanvas onReady={onReady} onFailure={onFailure} /></SceneBoundary>}
-      <div className="universe-caption"><span /> DOTT UNIVERSE</div>
+      <div className="universe-caption"><span /> {t("hero.universe")}</div>
     </div>
   );
 }

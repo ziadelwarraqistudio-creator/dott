@@ -7,6 +7,7 @@ import { Icon } from "../graphics";
 import { services, serviceNumber } from "./services";
 import type { Playback } from "./timeline";
 import styles from "./ecosystem.module.css";
+import { useI18n } from "../../i18n/language-provider";
 
 const EcosystemCanvas = dynamic(() => import("./ecosystem-canvas"), { ssr: false, loading: () => null });
 
@@ -32,6 +33,7 @@ function Overview() {
 }
 
 export function ServicesSection() {
+  const { t } = useI18n();
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const playback = useRef<Playback>({ paused: false, hover: null, selection: null, holdUntil: 0, time: 0 });
@@ -76,19 +78,19 @@ export function ServicesSection() {
       <div className={`shell ${styles.inner}`}>
         <header className={styles.intro}>
           <div>
-            <div className={styles.label}><span /> 03 / OUR SERVICES</div>
-            <h2 id="services-heading">Everything You Need to<br /><em>Build What’s Next.</em></h2>
+            <div className={styles.label}><span /> {t("services.label")}</div>
+            <h2 id="services-heading">{t("services.title")}<br /><em>{t("services.titleAccent")}</em></h2>
           </div>
-          <p>From digital experiences to complex software systems, we engineer solutions that move businesses forward.</p>
+          <p>{t("services.description")}</p>
         </header>
         <div className={styles.showcase}>
         <div className={`${styles.stage} ${ready ? styles.ready : ""}`} ref={stage}>
           <Overview />
           {near && !failed && <EcosystemCanvas playback={playback} onFocus={onFocus} onReady={onReady} onFailure={onFailure} onSelect={select} />}
-          <div className={styles.sceneCaption} aria-hidden="true"><span /> THE DIGITAL ECOSYSTEM</div>
+          <div className={styles.sceneCaption} aria-hidden="true"><span /> {t("services.ecosystem")}</div>
         </div>
         <div className={styles.servicePanel}>
-        <div className={styles.index} aria-label="Explore the six services">
+        <div className={styles.index} aria-label={t("services.explore")}>
           {services.map((service,index) => <button key={service.title} type="button"
             className={active === index ? styles.active : ""} aria-pressed={active === index}
             onPointerEnter={(event) => { if (event.pointerType === "mouse") hover(index); }}
@@ -96,18 +98,18 @@ export function ServicesSection() {
             onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) hover(index); }}
             onBlur={() => hover(null)}
             onClick={() => select(index)}>
-            <span>{serviceNumber(index)}</span>{service.title}
+            <span>{serviceNumber(index)}</span>{t(service.title)}
           </button>)}
         </div>
         <div className={styles.details}>
           <div className={styles.current} key={active ?? "overview"}>
-            <div className={styles.currentLabel}>{active === null ? "DOTT CORE" : `SERVICE / ${serviceNumber(active)}`}</div>
-            <h3>{current?.title ?? "One connected ecosystem."}</h3>
-            <p>{current?.description ?? "Six capabilities. One integrated approach to digital engineering."}</p>
+            <div className={styles.currentLabel}>{active === null ? t("services.core") : `${t("services.number")} / ${serviceNumber(active)}`}</div>
+            <h3>{current ? t(current.title) : t("services.overview")}</h3>
+            <p>{current ? t(current.description) : t("services.overviewDescription")}</p>
           </div>
           <div className={styles.actions}>
-            <a href="#contact" className={styles.explore}>{current ? "Discuss this service" : "Start a project"} <Icon name="arrow-right" /></a>
-            {!reduced && !failed && <button type="button" className={styles.playback} onClick={toggle} aria-label={paused ? "Play showcase" : "Pause showcase"}>
+            <a href="#contact" className={styles.explore}>{current ? t("services.discuss") : t("nav.start")} <Icon name="arrow-right" /></a>
+            {!reduced && !failed && <button type="button" className={styles.playback} onClick={toggle} aria-label={paused ? t("services.play") : t("services.pause")}>
               {paused ? <svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3l8 5-8 5z" /></svg> : <svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3h2v10H5zm4 0h2v10H9z" /></svg>}
             </button>}
           </div>
